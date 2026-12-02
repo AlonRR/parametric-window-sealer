@@ -248,6 +248,13 @@ Skills to read from `AlonRR/engineering-practices` (on GitHub, from outside this
   _Drafted with the help of an LLM agent; reviewed and verified locally._
   ```
 
+  Since 2 Dec 2026 the platform ends every pull request body a cloud session writes with a footer
+  naming the product the agent runs in, below that line, and writing the body again brings it
+  back. **The session on the owner's machine set up for it removes the footer (D178 (2 Dec))**:
+  once a body is final, send it the pull request's number by the remote-session `send_message`
+  tool. Its name is not kept in the repo; ask him if it is not in the conversation. A later edit
+  of the body brings the footer back and needs another message.
+
 ## Disclosure
 
 - **Disclosure is required; branding is forbidden.** Never name a model, vendor or product as
