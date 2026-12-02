@@ -32,7 +32,31 @@
     "oxc/no-map-spread": "off",
     // A cast says "trust me" to the type checker: the sources narrow with checks instead, and an
     // exception says why beside it (code-params-page, #95).
-    "typescript/no-unsafe-type-assertion": "error"
+    "typescript/no-unsafe-type-assertion": "error",
+
+    // The workspace's packages depend one way (C362): the command, the MCP server and the page
+    // import the library by its name and public entry, and nothing imports one of those three.
+    // Matched on the import as written, so a relative path into another package names its
+    // folder. tests/test-import-bans.sh holds the controls.
+    "eslint/no-restricted-imports": [
+      "error",
+      {
+        "patterns": [
+          {
+            "regex": "^parametric-window-sealer-(cli|mcp|web)(/|$)",
+            "message": "Nothing imports the command, the MCP server or the page: they import the library, never the reverse, and never each other (C362)."
+          },
+          {
+            "regex": "^parametric-window-sealer/",
+            "message": "Import the library by its public entry, `parametric-window-sealer`, not a file inside it (C362)."
+          },
+          {
+            "regex": "^(\\.\\./)+(core|cli|mcp|web|packages)(/|$)",
+            "message": "A relative path must not leave its package: import the library by its name, `parametric-window-sealer` (C362)."
+          }
+        ]
+      }
+    ]
   },
   "overrides": [
     {

@@ -3,7 +3,7 @@
 Working document: the brief, every decision so far, and every open question. Keep it current;
 a fresh session resumes from here.
 
-Last updated: 19 Nov 2026. Phase: **P2** ([`backlog.md`](backlog.md)). `v0.3.0` holds every P1
+Last updated: 2 Dec 2026. Phase: **P2** ([`backlog.md`](backlog.md)). `v0.3.0` holds every P1
 row; since then the code was made easy to extend (Q145) and P2 began (Q148, Q149): the fan mount
 (`fan-mount`, #28), the SVG tile (`svg-tile`, #27), the clamps (`clamps`, #32) and the sliding insert (`sliding-insert`, #38) are built. A design review against published work led to thirteen changes (Q153): a tighter joint that locks (`joint-lock`, #110), pieces cut from sheet (`sheet-pieces`, #112), material advice (`material-advice`, #113), a hose port that locks and closes (`hose-socket`, #114), seals that bend (`tpu-fin-seals`, #115), a filler between the sashes (`meeting-rail`, #116), weep holes against rain (`rain-face`, #117), a sash stop that lifts out by hand (`sash-stop`, #118), a double wall for winter (`double-wall`, #119), windows with no track (`compression-edge`, #120), the warnings before fitting (`safety-guidance`, #121) printing defaults against warping (`print-defaults`, #122) and stiffeners of bought aluminium angle on printed clips (`stiffener-strips`, #111, Q154) are built.
 All of it is released as `v0.4.0` (Q155). `v0.5.0` is the joint tuned and in its other forms
@@ -235,6 +235,10 @@ The next free ID is 178, under any of the letters A, D, Q and T (one number pool
 
 ## Repository follow-ups
 
+- **Done (C362, C363, 2 Dec 2026):** the workspace's packages depend one way, and the linter
+  refuses an import that breaks it: the command, the MCP server and the page import the library by
+  its name and public entry, nothing imports one of those three, and no relative path leaves its
+  package. `bash tests/test-import-bans.sh` holds the controls (26 cases); CI runs it.
 - **Done (11 Nov 2026):** CLAUDE.md takes the owner's current house rules from
   engineering-practices' cloud-session starter, at his request (to ask the session on his machine for
   updated CLAUDE.md files and skills), as the session on his machine listed them: the ID letters,

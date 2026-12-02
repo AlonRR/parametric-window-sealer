@@ -92,6 +92,8 @@ jobs:
         run: npm run typecheck --workspaces
       - name: Lint (oxlint, with type-checked rules; .oxlintrc.jsonc)
         run: npm run lint
+      - name: Controls for the lint's import bans (C362)
+        run: bash tests/test-import-bans.sh
       - name: Formatting (Prettier; .prettierrc.json)
         run: npm run format:check
       - name: Unit tests

@@ -288,6 +288,7 @@ bash tests/test-history-identity.sh   # controls for the history check CI runs
 bash tests/test-yamllint.sh       # .yamllint.yaml passes this repo's YAML, refuses broken YAML
 bash tests/test-session-start.sh  # the cloud startup hook, in a fresh clone
 bash tests/test-release-notes.sh  # controls for the release-notes check, mojibake among them
+bash tests/test-import-bans.sh    # controls for the import bans in .oxlintrc.jsonc (after npm ci)
 pre-commit run --all-files        # the hooks CI runs
 reuse lint                        # every file has a licence and a copyright notice
 bash scripts/check-history-identity.sh "Alon A. Rabinowitz" \
