@@ -345,6 +345,12 @@ machine making a commit, and runs the history check instead. It runs on pull req
 pushes to `main` only (Q147): a branch is checked once its pull request is open, so pushing a
 branch to keep the work safe costs no Actions minutes.
 
+A pull request event can reach Actions late or not at all: on 2 Dec 2026 runs came 8 to 16
+minutes after the event, and some events (#207's, #208's opening) never started any (verified in
+the run lists). Checks that have not started after about 15 minutes are started by hand, never
+with an empty commit or a close and reopen:
+`gh api -X POST repos/AlonRR/parametric-window-sealer/actions/workflows/checks.yml/dispatches -f ref=<branch>`.
+
 `.github/workflows/pages.yml` builds the site on every push. It **publishes only when the
 repository variable `PAGES_PUBLISH` is `true`** (Q43). That variable, and enabling Pages, are
 the owner's switch (Q3): never set them, and never change the deploy job's condition so that it

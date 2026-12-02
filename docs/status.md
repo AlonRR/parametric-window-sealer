@@ -239,8 +239,11 @@ The next free ID is 180, under any of the letters A, D, Q and T (one number pool
 
 - **Done (D178 (2 Dec), C364, C365):** `.github/workflows/pr-footer.yml` removes the platform's
   footer from a pull request body when the pull request is opened or its body edited;
-  `node --test tests/pr-footer.test.mjs` holds its tests (15 cases). #206 and #207, closed before
-  it, are cleaned by running it by hand once it is on `main` (A179 (2 Dec)).
+  `node --test tests/pr-footer.test.mjs` holds its tests (15 cases). Its first live run cleaned its
+  own pull request, #208, on an edit of the body, before the merge (verified, 2 Dec 2026: the
+  run's log says "#208: removed 1 footer(s) from its body", and the body is byte for byte the
+  one written). Run by hand from `main` for #206 and #207, closed before it (A179 (2 Dec)): both
+  logs say one footer removed, and both bodies are byte for byte the ones written (verified).
 - **Done (C362, C363, 2 Dec 2026):** the workspace's packages depend one way, and the linter
   refuses an import that breaks it: the command, the MCP server and the page import the library by
   its name and public entry, nothing imports one of those three, and no relative path leaves its
