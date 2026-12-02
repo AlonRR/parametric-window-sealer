@@ -250,10 +250,9 @@ Skills to read from `AlonRR/engineering-practices` (on GitHub, from outside this
 
   Since 2 Dec 2026 the platform ends every pull request body a cloud session writes with a footer
   naming the product the agent runs in, below that line, and writing the body again brings it
-  back. **The session on the owner's machine set up for it removes the footer (D178 (2 Dec))**:
-  once a body is final, send it the pull request's number by the remote-session `send_message`
-  tool. Its name is not kept in the repo; ask him if it is not in the conversation. A later edit
-  of the body brings the footer back and needs another message.
+  back. **`.github/workflows/pr-footer.yml` removes it (D178 (2 Dec))** when a pull request is
+  opened or its body edited, and nothing else; nothing to do by hand. For a pull request it did
+  not see, a closed one say, run it with that number: the command is in the workflow's header.
 
 ## Disclosure
 
@@ -296,6 +295,7 @@ bash tests/test-yamllint.sh       # .yamllint.yaml passes this repo's YAML, refu
 bash tests/test-session-start.sh  # the cloud startup hook, in a fresh clone
 bash tests/test-release-notes.sh  # controls for the release-notes check, mojibake among them
 bash tests/test-import-bans.sh    # controls for the import bans in .oxlintrc.jsonc (after npm ci)
+node --test tests/pr-footer.test.mjs   # the pull-request footer workflow's logic (D178)
 pre-commit run --all-files        # the hooks CI runs
 reuse lint                        # every file has a licence and a copyright notice
 bash scripts/check-history-identity.sh "Alon A. Rabinowitz" \

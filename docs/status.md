@@ -214,7 +214,7 @@ Nothing has been test printed yet.
 | A175 | **The rule on reading sites in CLAUDE.md**, from engineering-practices' cloud-session starter (d3f9f21), relayed by the session on the owner's machine: any site he has access to may be read in small numbers, a page at a time, never bulk downloads, scraping or bursts. Asked: "175 y" | 18 Nov 2026 |
 | A176 | **The read-aloud rule points at the `artifact-read-aloud` skill** (engineering-practices' cloud-session starter, b14cce3); and, the owner's standing instruction, **house-rule fixes relayed by the session on his machine are applied without asking**, each checked against the starter first. Asked: "Always apply fix rules that were passed to you" from that session | 19 Nov 2026 |
 | D177 | **The older commits keep the session's name** (a): #204 takes it out of the tree, and the history since 16 Oct, the `v0.6.0` to `v0.8.0` release commits among it, is left as published rather than rewritten, which would have meant remaking those tags and releases. Asked: "177 a" | 19 Nov 2026 |
-| D178 | **The footer the platform adds to every pull request body a cloud session writes is removed by a session on the owner's machine** (a), on a message from the cloud session once the body is final; that session's own `gh` adds none. It runs on a smaller model, to keep the cost down, and is asked of the session on his machine. Asked: "178 a, ask for a haiku/sonet session to be set up for this to lower token cost" | 2 Dec |
+| D178 | **The footer the platform adds to every pull request body a cloud session writes is removed by a workflow in this repository**, `.github/workflows/pr-footer.yml`, when a pull request is opened or its body edited, and nothing else (C364, C365). Changed on 2 Dec from (a), a smaller-model session on the owner's machine removing it on a message, when he picked the workflow on that session's A44: "44 a" (relayed by the session on his machine). First asked: "178 a, ask for a haiku/sonet session to be set up for this to lower token cost" | 2 Dec |
 | Q149 | P2 goes on with **`svg-tile`** (#27), an SVG tile of the user's own as a pattern, its SVG read with a parsing library the agent chooses and logs (C98), **then `clamps`** (#32), the second new fitting. Asked whether to go ahead: "149 yes" | 14 Oct 2026 |
 | Q49 | The 3D preview is drawn with **three.js**. Measured in [`spikes/viewer-benchmark/`](../spikes/viewer-benchmark/README.md) against Babylon.js and model-viewer: the smallest download (132.5 KiB) and the first frame 1.5 to 2.6× sooner; asked how they compare as the model grows more complex, three.js and Babylon.js stay within about 10 % of each other up to 953 580 triangles, and the triangle count, not the library, is what slows a preview | 5 Oct 2026 |
 | Q33 | Within P1, the **three API forms that need no server come first**, ahead of the round hose port that Q28 had put first in line | 5 Oct 2026 |
@@ -230,15 +230,18 @@ The first four rows were answered before questions carried IDs.
 
 ## Open questions
 
-None at present.
+- **A179** (2 Dec 2026). May the agent run `pr-footer` by hand, once each, for #206 and #207,
+  which were closed before the workflow existed? It removes the platform's footer from their
+  bodies and changes nothing else. Recommended: yes.
 
-The next free ID is 179, under any of the letters A, D, Q and T (one number pool, CLAUDE.md).
+The next free ID is 180, under any of the letters A, D, Q and T (one number pool, CLAUDE.md).
 
 ## Repository follow-ups
 
-- **Pending (D178 (2 Dec)):** a session on the owner's machine, on a smaller model, that removes
-  the platform's footer from a pull request body on a message from the cloud session. Asked of the
-  session on his machine on 2 Dec 2026; #206 and #207 are its first.
+- **Done (D178 (2 Dec), C364, C365):** `.github/workflows/pr-footer.yml` removes the platform's
+  footer from a pull request body when the pull request is opened or its body edited;
+  `node --test tests/pr-footer.test.mjs` holds its tests (15 cases). #206 and #207, closed before
+  it, keep theirs until it is run by hand for them (A179).
 - **Done (C362, C363, 2 Dec 2026):** the workspace's packages depend one way, and the linter
   refuses an import that breaks it: the command, the MCP server and the page import the library by
   its name and public entry, nothing imports one of those three, and no relative path leaves its

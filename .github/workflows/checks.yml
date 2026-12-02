@@ -94,6 +94,8 @@ jobs:
         run: npm run lint
       - name: Controls for the lint's import bans (C362)
         run: bash tests/test-import-bans.sh
+      - name: Tests for the pull-request footer workflow (D178)
+        run: node --test tests/pr-footer.test.mjs
       - name: Formatting (Prettier; .prettierrc.json)
         run: npm run format:check
       - name: Unit tests

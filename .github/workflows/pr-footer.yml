@@ -1,0 +1,57 @@
+# Removes the footer the platform appends to every pull request body a cloud session writes,
+# and nothing else (D178, changed 2 Dec 2026): it names the product the agent runs in, which
+# CLAUDE.md forbids as authorship. The logic is scripts/pr-footer.mjs, its tests
+# tests/pr-footer.test.mjs.
+#
+# It runs when a pull request is opened or edited. Its own edit, made with the workflow's
+# token, starts no workflow run, so it cannot loop; and checks.yml and pages.yml run on
+# pull_request's default types, which leave out `edited`, so it starts no CI either. For a
+# pull request it did not see (a closed one, say), run it by hand with that number:
+#   gh api -X POST repos/{owner}/{repo}/actions/workflows/pr-footer.yml/dispatches \
+#     -f ref=main -f 'inputs[pr]=206'
+name: pr-footer
+
+on:
+  pull_request:
+    types: [opened, edited]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: The number of the pull request whose body to clean
+        required: true
+        type: number
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  strip:
+    # A fork's pull request gets a read-only token: skip it rather than fail. The body is read
+    # through the API inside the script, never put into a shell line.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5    # seconds when well
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: scripts/pr-footer.mjs
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/github-script@v9
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr }}
+        with:
+          script: |
+            const { stripPullRequest } = await import(
+              `${process.env.GITHUB_WORKSPACE}/scripts/pr-footer.mjs`
+            );
+            await stripPullRequest({
+              github,
+              core,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              number: Number(process.env.PR_NUMBER),
+            });
