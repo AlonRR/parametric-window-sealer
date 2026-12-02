@@ -229,9 +229,19 @@ The first four rows were answered before questions carried IDs.
 
 ## Open questions
 
-None at present.
+- **D178** (2 Dec 2026). What happens to the footer the platform adds to every pull request
+  body a cloud session writes? Since 2 Dec 2026 a cloud session reaches GitHub through a route
+  that ends each body it writes with a footer naming the product the agent runs in; writing the
+  body again does not remove it (verified on #206, 2 Dec 2026). CLAUDE.md forbids naming a
+  product as the author and ends a body with the disclosure line, which stays, above the footer.
+  - (a) **Recommended:** the session on the owner's machine removes it, on a message from the
+    cloud session once a pull request is open (its own `gh` adds none). No step for the owner;
+    the footer shows until that session acts, and only while it runs. #206 would be the first.
+  - (b) Keep it as an exception: a pull request body is not in the repository or its history.
+    CLAUDE.md would say so.
+  - (c) The owner removes it by hand in GitHub's editor: a step for him on each pull request.
 
-The next free ID is 178, under any of the letters A, D, Q and T (one number pool, CLAUDE.md).
+The next free ID is 179, under any of the letters A, D, Q and T (one number pool, CLAUDE.md).
 
 ## Repository follow-ups
 
