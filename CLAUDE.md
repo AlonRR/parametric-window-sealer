@@ -34,6 +34,12 @@ hose. The design is still being worked out with the owner.
 - **Answer the question; only an action needs confirmation.** Asked for a view or a
   recommendation, give it. Still ask before changing state on a host, buying anything, pushing
   to a remote other than this repository's own `origin`, deleting, or anything outward-facing.
+- **A command handed to the owner is one paste from where he is** (his rule of 6 Dec 2026, from
+  the practices' cloud starter at `42545fc`): every hop inside it (`ssh <host> '...'`, with the
+  guest's own exec command inside when it runs in a container or VM), offered with a leading `!`
+  so it runs in the session and its output lands there (typed from the phone app, `!` runs
+  nothing: say to send the command as a message). A page he must click is opened for him at the
+  exact spot, not described.
 - **Reading any site the owner has access to is fine, in small numbers** (A175 (18 Nov)): pages
   one at a time, as he would read them; never bulk downloads, scraping or a burst of requests. He
   set this knowing most publishers' terms restrict putting article text into language-model tools.
